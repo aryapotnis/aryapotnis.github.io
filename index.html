@@ -1,0 +1,769 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arya Potnis | Mechanical Engineering</title>
+<meta name="description" content="Arya Potnis — Mechanical Engineering student at McMaster University. Engineering experience, leadership and design projects.">
+
+<style>
+:root {
+    --navy: #172b3d;
+    --blue: #526e87;
+    --background: #faf9f6;
+    --white: #ffffff;
+    --text: #354354;
+    --muted: #697586;
+    --border: #e1e5e9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 28px;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* HOME */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    align-items: center;
+    gap: 65px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+h1 {
+    color: var(--navy);
+    font-size: clamp(40px, 6vw, 68px);
+    letter-spacing: -3px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.hero p {
+    max-width: 650px;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.headshot {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #e5e8eb;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 12px 23px;
+    border: 1px solid var(--navy);
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+.button.secondary {
+    background: transparent;
+    color: var(--navy);
+}
+
+.button.secondary:hover {
+    background: var(--navy);
+    color: white;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 65px 0;
+    border-top: 1px solid var(--border);
+}
+
+.section-number {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: var(--navy);
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin-bottom: 30px;
+}
+
+h3 {
+    color: var(--navy);
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 5px 0 15px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(23,43,61,0.06);
+}
+
+.card ul {
+    padding-left: 19px;
+    margin-top: 12px;
+}
+
+.card li {
+    margin-bottom: 7px;
+    font-size: 15px;
+}
+
+.card p {
+    font-size: 15px;
+}
+
+.experience-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.date {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.tag {
+    background: #eef2f5;
+    color: var(--navy);
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 4px;
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.project-image {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: #f0f2f4;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.contact p {
+    max-width: 580px;
+    margin: auto;
+}
+
+.contact .buttons {
+    justify-content: center;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .headshot {
+        width: 190px;
+        grid-row: 1;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        font-size: 12px;
+    }
+
+    .card-heading {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    section {
+        padding: 45px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a href="#" class="logo">AP.</a>
+
+        <div class="nav-links">
+            <a href="#experience">Experience</a>
+            <a href="#leadership">Leadership</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- HOME -->
+
+    <div class="hero">
+        <div>
+            <div class="eyebrow">
+                Mechanical Engineering | McMaster University
+            </div>
+
+            <h1>Hi, I'm Arya Potnis.</h1>
+
+            <p>
+                I'm a second-year Mechanical Engineering student
+                at McMaster University with an interest in mechanical
+                design, manufacturing, and product development.
+            </p>
+
+            <p>
+                Through engineering internships, technical teams,
+                and hands-on design projects, I've developed a
+                passion for turning ideas into practical engineering
+                solutions.
+            </p>
+
+            <p>
+                Currently seeking Summer 2027 engineering
+                internship opportunities.
+            </p>
+
+            <div class="buttons">
+                <a href="resume.pdf" class="button"
+                   target="_blank" rel="noopener">
+                    View Resume
+                </a>
+
+                <a href="#contact" class="button secondary">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
+
+        <img src="headshot.jpg"
+             alt="Arya Potnis"
+             class="headshot"
+             onerror="this.style.display='none'">
+    </div>
+
+    <!-- PROFESSIONAL EXPERIENCE -->
+
+    <section id="experience">
+        <div class="section-number">01 / EXPERIENCE</div>
+        <h2>Engineering Experience</h2>
+
+        <div class="experience-grid">
+
+            <article class="card">
+                <div class="card-heading">
+                    <h3>Olympic Tool &amp; Die Inc.</h3>
+                    <span class="date">May – August 2026</span>
+                </div>
+
+                <div class="subtitle">
+                    Mechanical Engineering Intern | Mississauga, ON
+                </div>
+
+                <ul>
+                    <li>
+                        Designed and modified 15+ mechanical parts
+                        and assemblies using SolidWorks and Fusion 360
+                        for control-panel systems.
+                    </li>
+                    <li>
+                        Developed 20+ CAD models and engineering
+                        drawings, considering tolerances, fit,
+                        and design for manufacturing.
+                    </li>
+                    <li>
+                        Collaborated with technicians to assess
+                        manufacturability and support production.
+                    </li>
+                </ul>
+
+                <div class="tags">
+                    <span class="tag">SolidWorks</span>
+                    <span class="tag">Fusion 360</span>
+                    <span class="tag">Engineering Drawings</span>
+                    <span class="tag">DFM</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-heading">
+                    <h3>Techlem Stretchers</h3>
+                    <span class="date">Summer 2026</span>
+                </div>
+
+                <div class="subtitle">
+                    Mechanical Engineering Intern | Mississauga, ON
+                </div>
+
+                <ul>
+                    <li>
+                        Designed and modified 10+ mechanical
+                        components for medical stretcher systems.
+                    </li>
+                    <li>
+                        Supported the assembly and troubleshooting
+                        of 30+ medical stretchers.
+                    </li>
+                    <li>
+                        Gained hands-on experience with mechanical
+                        assemblies and manufacturing processes.
+                    </li>
+                </ul>
+
+                <div class="tags">
+                    <span class="tag">Mechanical Design</span>
+                    <span class="tag">Assembly</span>
+                    <span class="tag">Troubleshooting</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-heading">
+                    <h3>Ecosystem Innovations</h3>
+                    <span class="date">Summer 2025</span>
+                </div>
+
+                <div class="subtitle">
+                    Engineering Intern | Greater Toronto Area, ON
+                </div>
+
+                <ul>
+                    <li>
+                        Supported injection molding processes
+                        for 5+ biodegradable products.
+                    </li>
+                    <li>
+                        Gained experience working with
+                        sustainable biocomposite materials.
+                    </li>
+                </ul>
+
+                <div class="tags">
+                    <span class="tag">Injection Molding</span>
+                    <span class="tag">Biocomposites</span>
+                    <span class="tag">Manufacturing</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- TEAMS AND LEADERSHIP -->
+
+    <section id="leadership">
+        <div class="section-number">02 / LEADERSHIP</div>
+        <h2>Teams &amp; Leadership</h2>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>MAC Formula Electric</h3>
+
+                <div class="subtitle">
+                    Human Factors Engineering Team Member
+                    <br>2026 – Present
+                </div>
+
+                <p>
+                    Contributing to a student-led electric
+                    Formula racing team through human factors
+                    engineering and collaborative vehicle development.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>MSME</h3>
+
+                <div class="subtitle">
+                    Second-Year Representative
+                    <br>2026 – Present
+                </div>
+
+                <p>
+                    Representing approximately 200 second-year
+                    Mechanical Engineering students and supporting
+                    communication within the engineering community.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Women in Engineering</h3>
+
+                <div class="subtitle">
+                    Mentorship &amp; Community Involvement
+                </div>
+
+                <p>
+                    Supporting and mentoring students while
+                    contributing to an inclusive and collaborative
+                    engineering community at McMaster.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+
+    <section id="skills">
+        <div class="section-number">03 / CAPABILITIES</div>
+        <h2>Technical Skills</h2>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>CAD &amp; Design</h3>
+
+                <div class="tags">
+                    <span class="tag">SolidWorks</span>
+                    <span class="tag">Fusion 360</span>
+                    <span class="tag">Autodesk Inventor</span>
+                    <span class="tag">Engineering Drawings</span>
+                    <span class="tag">GD&amp;T</span>
+                    <span class="tag">DFM</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Manufacturing</h3>
+
+                <div class="tags">
+                    <span class="tag">Mechanical Assembly</span>
+                    <span class="tag">Injection Molding</span>
+                    <span class="tag">Prototyping</span>
+                    <span class="tag">CNC Manufacturing</span>
+                    <span class="tag">3D Printing</span>
+                    <span class="tag">Hand &amp; Power Tools</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Programming &amp; Analysis</h3>
+
+                <div class="tags">
+                    <span class="tag">MATLAB</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Microsoft Excel</span>
+                    <span class="tag">Ansys</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ENGINEERING PROJECTS -->
+
+    <section id="projects">
+        <div class="section-number">04 / SELECTED WORK</div>
+        <h2>Engineering Projects</h2>
+
+        <div class="project-grid">
+
+            <article class="card">
+
+                <!-- Optional project image -->
+                <!--
+                <img src="robot.jpg"
+                     alt="Line-drawing robot CAD model"
+                     class="project-image">
+                -->
+
+                <h3>Line-Drawing Robot</h3>
+
+                <div class="subtitle">
+                    Mechanical Engineering Design | 2026
+                </div>
+
+                <p>
+                    Collaboratively designed and developed a
+                    line-drawing robot, applying mechanical
+                    design principles, CAD modelling,
+                    assembly and iterative prototyping.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">CAD</span>
+                    <span class="tag">Mechanical Design</span>
+                    <span class="tag">Prototyping</span>
+                </div>
+            </article>
+
+            <article class="card">
+
+                <!--
+                <img src="bottle-opener.jpg"
+                     alt="Optimized bottle opener"
+                     class="project-image">
+                -->
+
+                <h3>Optimized Bottle Opener</h3>
+
+                <div class="subtitle">
+                    Design Elements | 2026
+                </div>
+
+                <p>
+                    Designed and optimized a lightweight bottle
+                    opener through iterative CAD modelling,
+                    3D printing and physical testing.
+                    Reduced prototype mass from 22 g to 17.47 g,
+                    achieving approximately 21% weight reduction.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Design Optimization</span>
+                    <span class="tag">3D Printing</span>
+                    <span class="tag">Product Testing</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Accessible Paintbrush Cleaner</h3>
+
+                <div class="subtitle">
+                    Engineering Design &amp; Innovation
+                </div>
+
+                <p>
+                    Developed a client-centred paintbrush cleaning
+                    device designed to improve accessibility
+                    for an individual with limited mobility.
+                    Applied user-centred design, prototyping
+                    and collaborative problem-solving.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Accessible Design</span>
+                    <span class="tag">Human Factors</span>
+                    <span class="tag">Prototyping</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Mechanical Gripper System</h3>
+
+                <div class="subtitle">
+                    Engineering Design &amp; Innovation | 2025
+                </div>
+
+                <p>
+                    Collaborated on the design of a mechanical
+                    gripping system, incorporating gear-driven
+                    mechanisms, bearings and mechanical assemblies
+                    into a functional design.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Mechanisms</span>
+                    <span class="tag">CAD</span>
+                    <span class="tag">Mechanical Assembly</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="contact">
+        <div class="section-number">05 / CONTACT</div>
+        <h2>Let's Connect.</h2>
+
+        <p>
+            I'm always interested in connecting with engineering
+            professionals, learning about new technologies,
+            and exploring opportunities in mechanical design
+            and manufacturing.
+        </p>
+
+        <div class="buttons">
+            <a href="mailto:YOUR_EMAIL" class="button">
+                Email Me
+            </a>
+
+            <a href="YOUR_LINKEDIN_URL"
+               class="button secondary"
+               target="_blank" rel="noopener">
+                LinkedIn
+            </a>
+
+            <a href="resume.pdf"
+               class="button secondary"
+               target="_blank" rel="noopener">
+                Resume
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2026 Arya Potnis | Mechanical Engineering
+</footer>
+
+</body>
+</html>
