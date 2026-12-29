@@ -4,25 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="description" content="Arya Potnis — Mechanical Engineering student at McMaster University. Engineering experience, leadership and projects.">
 <title>Arya Potnis | Mechanical Engineering</title>
-<meta name="description" content="Arya Potnis — Mechanical Engineering student at McMaster University. Engineering experience, leadership and design projects.">
 
 <style>
 :root {
-    --navy: #172b3d;
-    --blue: #526e87;
-    --background: #faf9f6;
-    --white: #ffffff;
-    --text: #354354;
-    --muted: #697586;
-    --border: #e1e5e9;
+    --bg: #080f1d;
+    --surface: #101b2c;
+    --border: #24354b;
+    --accent: #60a5fa;
+    --white: #f1f5f9;
+    --muted: #a0aec0;
+    --green: #4ade80;
 }
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 html {
@@ -31,21 +30,34 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.7;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.75;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--bg);
 }
 
 a {
-    color: inherit;
     text-decoration: none;
+    color: inherit;
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1120px;
     margin: auto;
-    padding: 0 28px;
+    padding: 0 30px;
+}
+
+.mono {
+    font-family: Consolas, monospace;
+}
+
+.accent {
+    color: var(--accent);
 }
 
 /* NAVIGATION */
@@ -54,224 +66,462 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--background);
+    background: rgba(8,15,29,0.95);
+    backdrop-filter: blur(15px);
     border-bottom: 1px solid var(--border);
 }
 
 nav {
-    min-height: 75px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    align-items: center;
+    min-height: 75px;
+    gap: 20px;
 }
 
 .logo {
-    font-size: 27px;
+    color: var(--accent);
+    font-size: 28px;
     font-weight: 800;
-    color: var(--navy);
     letter-spacing: -2px;
 }
 
 .nav-links {
     display: flex;
-    gap: 25px;
-    font-size: 14px;
+    gap: 24px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: 0.2s;
 }
 
 .nav-links a:hover {
-    color: var(--blue);
+    color: var(--accent);
 }
 
-/* HOME */
+.menu-button {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 7px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero-wrapper {
+    position: relative;
+    background-image:
+        linear-gradient(rgba(96,165,250,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96,165,250,0.035) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
 
 .hero {
+    min-height: 650px;
     display: grid;
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: 1.5fr 1fr;
     align-items: center;
-    gap: 65px;
-    padding-top: 100px;
-    padding-bottom: 100px;
+    gap: 70px;
+    padding-top: 90px;
+    padding-bottom: 90px;
 }
 
 .eyebrow {
-    color: var(--blue);
-    font-size: 12px;
+    color: var(--accent);
+    font-family: Consolas, monospace;
+    font-size: 13px;
     letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: bold;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
 }
 
 h1 {
-    color: var(--navy);
-    font-size: clamp(40px, 6vw, 68px);
-    letter-spacing: -3px;
+    font-size: clamp(48px, 7vw, 85px);
+    letter-spacing: -4px;
     line-height: 1.1;
-    margin-bottom: 24px;
-}
-
-.hero p {
-    max-width: 650px;
-    font-size: 17px;
     margin-bottom: 18px;
 }
 
+.hero-subtitle {
+    font-size: clamp(21px, 3vw, 31px);
+    color: var(--accent);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 600px;
+    font-size: 17px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.4; }
+}
+
+.photo-frame {
+    position: relative;
+    max-width: 300px;
+    width: 100%;
+    margin: auto;
+}
+
+.photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: 15px -15px -15px 15px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+}
+
 .headshot {
+    position: relative;
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 12px;
-    background: #e5e8eb;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: block;
 }
+
+.photo-caption {
+    color: var(--muted);
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* BUTTONS */
 
 .buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 13px;
     margin-top: 30px;
 }
 
 .button {
     display: inline-block;
-    background: var(--navy);
-    color: white;
-    padding: 12px 23px;
-    border: 1px solid var(--navy);
-    border-radius: 6px;
+    padding: 12px 22px;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    background: var(--accent);
+    color: var(--bg);
     font-size: 14px;
-    transition: 0.2s;
+    font-weight: 600;
+    transition: 0.25s;
 }
 
 .button:hover {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px rgba(96,165,250,0.2);
 }
 
-.button.secondary {
+.button.outline {
     background: transparent;
-    color: var(--navy);
+    color: var(--accent);
 }
 
-.button.secondary:hover {
-    background: var(--navy);
-    color: white;
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    margin-bottom: 35px;
 }
 
-/* GENERAL SECTIONS */
+.stat {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.stat + .stat {
+    border-left: 1px solid var(--border);
+}
+
+.stat-number {
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.3;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* SECTIONS */
 
 section {
-    padding: 65px 0;
-    border-top: 1px solid var(--border);
+    padding: 85px 0;
+    border-bottom: 1px solid var(--border);
 }
 
-.section-number {
-    color: var(--blue);
+.section-label {
+    color: var(--accent);
+    font-family: Consolas, monospace;
     font-size: 12px;
     letter-spacing: 2px;
-    font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 h2 {
-    color: var(--navy);
-    font-size: 32px;
-    letter-spacing: -1px;
-    margin-bottom: 30px;
+    font-size: clamp(30px,4vw,43px);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 35px;
 }
 
 h3 {
-    color: var(--navy);
-    font-size: 20px;
+    font-size: 21px;
     line-height: 1.4;
 }
 
-.subtitle {
+p {
     color: var(--muted);
+}
+
+.section-description {
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 45px;
+}
+
+.about-text p {
+    margin-bottom: 18px;
+}
+
+.education-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 25px;
+    align-self: start;
+}
+
+.education-card h3 {
+    margin: 10px 0;
+}
+
+.education-card p {
     font-size: 14px;
-    margin: 5px 0 15px;
+}
+
+.small-label {
+    color: var(--accent);
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* EXPERIENCE TIMELINE */
+
+.timeline {
+    border-left: 1px solid var(--border);
+    margin-left: 8px;
+    padding-left: 35px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -42px;
+    top: 28px;
+    width: 11px;
+    height: 11px;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(96,165,250,0.5);
 }
 
 .card {
-    background: var(--white);
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 9px;
     padding: 28px;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.25s, border-color 0.25s;
 }
 
 .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(23,43,61,0.06);
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.date {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.role {
+    color: var(--accent);
+    font-size: 14px;
+    margin: 6px 0 15px;
+}
+
+.location {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 15px;
 }
 
 .card ul {
+    color: var(--muted);
     padding-left: 19px;
-    margin-top: 12px;
 }
 
 .card li {
-    margin-bottom: 7px;
     font-size: 15px;
+    margin-bottom: 8px;
 }
 
 .card p {
     font-size: 15px;
 }
 
-.experience-grid {
-    display: grid;
-    gap: 18px;
+.card strong {
+    color: var(--white);
 }
 
-.card-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 15px;
-}
-
-.date {
-    font-size: 13px;
-    color: var(--muted);
-    white-space: nowrap;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
+/* TAGS */
 
 .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 20px;
 }
 
 .tag {
-    background: #eef2f5;
-    color: var(--navy);
-    font-size: 12px;
-    padding: 5px 11px;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    padding: 5px 10px;
+    color: var(--accent);
+    background: rgba(96,165,250,0.06);
+    border: 1px solid rgba(96,165,250,0.2);
     border-radius: 4px;
+}
+
+/* LEADERSHIP & SKILLS */
+
+.grid-three {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.card-icon {
+    color: var(--accent);
+    font-family: Consolas, monospace;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.skill-card h3 {
+    margin-bottom: 20px;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0 !important;
+}
+
+.skill-list li {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+    margin: 0;
+}
+
+.skill-list li:last-child {
+    border-bottom: none;
+}
+
+.skill-list li::before {
+    content: '>';
+    color: var(--accent);
+    font-family: Consolas, monospace;
+    margin-right: 12px;
 }
 
 /* PROJECTS */
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.project-number {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    margin-bottom: 14px;
 }
 
 .project-image {
     width: 100%;
     height: 230px;
     object-fit: contain;
-    background: #f0f2f4;
+    background: var(--bg);
+    border: 1px solid var(--border);
     border-radius: 6px;
     margin-bottom: 20px;
 }
@@ -280,7 +530,7 @@ h3 {
 
 .contact {
     text-align: center;
-    padding: 80px 20px;
+    padding: 100px 0;
 }
 
 .contact p {
@@ -293,29 +543,59 @@ h3 {
 }
 
 footer {
-    border-top: 1px solid var(--border);
-    padding: 25px;
+    padding: 25px 30px;
     text-align: center;
-    font-size: 13px;
     color: var(--muted);
+    font-size: 12px;
+    font-family: Consolas, monospace;
 }
 
-/* MOBILE */
+/* SCROLL ANIMATIONS */
 
-@media (max-width: 800px) {
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 850px) {
     .hero {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 45px;
         padding-top: 55px;
-        padding-bottom: 55px;
+        padding-bottom: 65px;
     }
 
-    .headshot {
-        width: 190px;
-        grid-row: 1;
+    .photo-frame {
+        max-width: 230px;
     }
 
-    .grid {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .grid-three {
         grid-template-columns: 1fr;
     }
 
@@ -323,20 +603,53 @@ footer {
         grid-template-columns: 1fr;
     }
 
+    .menu-button {
+        display: block;
+    }
+
     .nav-links {
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        font-size: 12px;
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+    }
+
+    .nav-links.open {
+        display: flex;
     }
 
     .card-heading {
         flex-direction: column;
-        gap: 4px;
+        gap: 5px;
     }
 
     section {
-        padding: 45px 0;
+        padding: 55px 0;
+    }
+
+    .stat-number {
+        font-size: 30px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+
+    .stat {
+        padding: 20px 10px;
+    }
+
+    .timeline {
+        padding-left: 20px;
+    }
+
+    .timeline-item::before {
+        left: -27px;
     }
 }
 </style>
@@ -344,11 +657,21 @@ footer {
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
     <nav class="container">
-        <a href="#" class="logo">AP.</a>
+        <a href="#home" class="logo">AP.</a>
 
-        <div class="nav-links">
+        <button class="menu-button"
+                id="menuButton"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            Menu
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
             <a href="#experience">Experience</a>
             <a href="#leadership">Leadership</a>
             <a href="#skills">Skills</a>
@@ -358,83 +681,183 @@ footer {
     </nav>
 </header>
 
-<main class="container">
+<!-- HOME -->
 
-    <!-- HOME -->
+<div class="hero-wrapper" id="home">
+    <div class="container hero">
 
-    <div class="hero">
         <div>
             <div class="eyebrow">
-                Mechanical Engineering | McMaster University
+                HELLO, I'M
             </div>
 
-            <h1>Hi, I'm Arya Potnis.</h1>
+            <h1>Arya Potnis<span class="accent">.</span></h1>
+
+            <div class="hero-subtitle">
+                Mechanical Engineering Student.
+            </div>
 
             <p>
-                I'm a second-year Mechanical Engineering student
-                at McMaster University with an interest in mechanical
-                design, manufacturing, and product development.
+                Passionate about mechanical design, manufacturing,
+                and turning ideas into practical engineering solutions.
+                Currently studying at McMaster University.
             </p>
 
-            <p>
-                Through engineering internships, technical teams,
-                and hands-on design projects, I've developed a
-                passion for turning ideas into practical engineering
-                solutions.
-            </p>
-
-            <p>
-                Currently seeking Summer 2027 engineering
-                internship opportunities.
-            </p>
+            <div class="status">
+                <span class="status-dot"></span>
+                Seeking Summer 2027 internships
+            </div>
 
             <div class="buttons">
-                <a href="resume.pdf" class="button"
-                   target="_blank" rel="noopener">
-                    View Resume
+                <a href="#experience" class="button">
+                    Explore my work
                 </a>
 
-                <a href="#contact" class="button secondary">
-                    Get in Touch
+                <a href="resume.pdf"
+                   class="button outline resume-link"
+                   target="_blank" rel="noopener">
+                    View Resume &#8599;
                 </a>
             </div>
         </div>
 
-        <img src="headshot.jpg"
-             alt="Arya Potnis"
-             class="headshot"
-             onerror="this.style.display='none'">
+        <div>
+            <div class="photo-frame">
+                <img src="headshot.jpg"
+                     alt="Arya Potnis"
+                     class="headshot"
+                     onerror="this.onerror=null;this.src='Profile%20Pic.jpg';">
+            </div>
+
+            <div class="photo-caption">
+                McMASTER UNIVERSITY // CLASS OF 2029
+            </div>
+        </div>
+
     </div>
+</div>
+
+<main class="container">
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">03</div>
+            <div class="stat-label">
+                Engineering Internships
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">25+</div>
+            <div class="stat-label">
+                Components Designed or Modified
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">~200</div>
+            <div class="stat-label">
+                Students Represented
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT ME -->
+
+    <section id="about">
+        <div class="section-label">01 / ABOUT ME</div>
+        <h2>A little about me<span class="accent">.</span></h2>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    Hi! I'm Arya, a second-year Mechanical Engineering
+                    student at McMaster University. I've always enjoyed
+                    understanding how things work and finding ways
+                    to make them better.
+                </p>
+
+                <p>
+                    My interests lie in mechanical design,
+                    manufacturing, product development, and
+                    hands-on problem-solving. Through my internships
+                    and engineering projects, I've had the opportunity
+                    to take ideas from CAD models to physical products.
+                </p>
+
+                <p>
+                    Outside of engineering, I enjoy rock climbing,
+                    working out, and dancing. Having completed my
+                    Visharad in Kathak, dance has been a significant
+                    part of my life and has taught me discipline,
+                    creativity, and perseverance.
+                </p>
+
+                <p>
+                    I'm always looking for opportunities to challenge
+                    myself, learn something new, and collaborate
+                    with people who are passionate about what they do.
+                </p>
+            </div>
+
+            <div class="education-card">
+                <div class="small-label">EDUCATION</div>
+
+                <h3>McMaster University</h3>
+
+                <p>Bachelor of Engineering</p>
+                <p>Mechanical Engineering</p>
+                <p>Hamilton, Ontario, Canada</p>
+
+                <div class="tags">
+                    <span class="tag">Expected May 2029</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- PROFESSIONAL EXPERIENCE -->
 
     <section id="experience">
-        <div class="section-number">01 / EXPERIENCE</div>
-        <h2>Engineering Experience</h2>
+        <div class="section-label">
+            02 / PROFESSIONAL EXPERIENCE
+        </div>
 
-        <div class="experience-grid">
+        <h2>Where I've worked<span class="accent">.</span></h2>
 
-            <article class="card">
+        <div class="timeline">
+
+            <article class="timeline-item card">
                 <div class="card-heading">
                     <h3>Olympic Tool &amp; Die Inc.</h3>
-                    <span class="date">May – August 2026</span>
+                    <span class="date">MAY – AUG 2026</span>
                 </div>
 
-                <div class="subtitle">
-                    Mechanical Engineering Intern | Mississauga, ON
+                <div class="role">
+                    Mechanical Engineering Intern
+                </div>
+
+                <div class="location">
+                    Mississauga, Ontario
                 </div>
 
                 <ul>
                     <li>
-                        Designed and modified 15+ mechanical parts
-                        and assemblies using SolidWorks and Fusion 360
-                        for control-panel systems.
+                        Designed and modified
+                        <strong>15+ mechanical parts</strong>
+                        and assemblies using SolidWorks and
+                        Fusion 360 for control-panel systems.
                     </li>
+
                     <li>
-                        Developed 20+ CAD models and engineering
-                        drawings, considering tolerances, fit,
-                        and design for manufacturing.
+                        Developed <strong>20+ CAD models
+                        and engineering drawings</strong>,
+                        considering tolerances, fit, and
+                        design for manufacturing.
                     </li>
+
                     <li>
                         Collaborated with technicians to assess
                         manufacturability and support production.
@@ -444,33 +867,40 @@ footer {
                 <div class="tags">
                     <span class="tag">SolidWorks</span>
                     <span class="tag">Fusion 360</span>
-                    <span class="tag">Engineering Drawings</span>
                     <span class="tag">DFM</span>
+                    <span class="tag">Engineering Drawings</span>
                 </div>
             </article>
 
-            <article class="card">
+            <article class="timeline-item card">
                 <div class="card-heading">
                     <h3>Techlem Stretchers</h3>
-                    <span class="date">Summer 2026</span>
+                    <span class="date">SUMMER 2026</span>
                 </div>
 
-                <div class="subtitle">
-                    Mechanical Engineering Intern | Mississauga, ON
+                <div class="role">
+                    Mechanical Engineering Intern
+                </div>
+
+                <div class="location">
+                    Mississauga, Ontario
                 </div>
 
                 <ul>
                     <li>
-                        Designed and modified 10+ mechanical
-                        components for medical stretcher systems.
+                        Designed and modified
+                        <strong>10+ mechanical components</strong>
+                        for medical stretcher systems.
                     </li>
+
                     <li>
                         Supported the assembly and troubleshooting
-                        of 30+ medical stretchers.
+                        of <strong>30+ medical stretchers</strong>.
                     </li>
+
                     <li>
-                        Gained hands-on experience with mechanical
-                        assemblies and manufacturing processes.
+                        Developed hands-on experience in
+                        mechanical assembly and manufacturing.
                     </li>
                 </ul>
 
@@ -481,24 +911,30 @@ footer {
                 </div>
             </article>
 
-            <article class="card">
+            <article class="timeline-item card">
                 <div class="card-heading">
                     <h3>Ecosystem Innovations</h3>
-                    <span class="date">Summer 2025</span>
+                    <span class="date">SUMMER 2025</span>
                 </div>
 
-                <div class="subtitle">
-                    Engineering Intern | Greater Toronto Area, ON
+                <div class="role">
+                    Engineering Intern
+                </div>
+
+                <div class="location">
+                    Greater Toronto Area, Ontario
                 </div>
 
                 <ul>
                     <li>
                         Supported injection molding processes
-                        for 5+ biodegradable products.
+                        for <strong>5+ biodegradable products</strong>.
                     </li>
+
                     <li>
                         Gained experience working with
-                        sustainable biocomposite materials.
+                        sustainable biocomposite materials
+                        and manufacturing processes.
                     </li>
                 </ul>
 
@@ -515,18 +951,24 @@ footer {
     <!-- TEAMS AND LEADERSHIP -->
 
     <section id="leadership">
-        <div class="section-number">02 / LEADERSHIP</div>
-        <h2>Teams &amp; Leadership</h2>
+        <div class="section-label">
+            03 / TEAMS &amp; LEADERSHIP
+        </div>
 
-        <div class="grid">
+        <h2>Beyond the classroom<span class="accent">.</span></h2>
+
+        <div class="grid-three">
 
             <article class="card">
+                <div class="card-icon">[01]</div>
+
                 <h3>MAC Formula Electric</h3>
 
-                <div class="subtitle">
+                <div class="role">
                     Human Factors Engineering Team Member
-                    <br>2026 – Present
                 </div>
+
+                <div class="location">2026 – Present</div>
 
                 <p>
                     Contributing to a student-led electric
@@ -536,31 +978,91 @@ footer {
             </article>
 
             <article class="card">
-                <h3>MSME</h3>
+                <div class="card-icon">[02]</div>
 
-                <div class="subtitle">
+                <h3>McMaster Society of Mechanical Engineering</h3>
+
+                <div class="role">
                     Second-Year Representative
-                    <br>2026 – Present
                 </div>
+
+                <div class="location">2026 – Present</div>
 
                 <p>
                     Representing approximately 200 second-year
                     Mechanical Engineering students and supporting
-                    communication within the engineering community.
+                    communication and engagement within the
+                    engineering community.
                 </p>
             </article>
 
             <article class="card">
+                <div class="card-icon">[03]</div>
+
                 <h3>Women in Engineering</h3>
 
-                <div class="subtitle">
+                <div class="role">
                     Mentorship &amp; Community Involvement
                 </div>
 
                 <p>
-                    Supporting and mentoring students while
-                    contributing to an inclusive and collaborative
-                    engineering community at McMaster.
+                    Supporting students through mentorship
+                    and contributing to an inclusive,
+                    collaborative engineering community.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">[04]</div>
+
+                <h3>Assistant Dance Instructor</h3>
+
+                <div class="role">
+                    Classical Dance &amp; Teaching
+                </div>
+
+                <div class="location">2021 – 2025</div>
+
+                <p>
+                    Supported dance instruction and student
+                    development while sharing my passion for
+                    classical Indian dance.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">[05]</div>
+
+                <h3>Peer Tutor</h3>
+
+                <div class="role">
+                    Academic Mentorship
+                </div>
+
+                <div class="location">2023 – 2025</div>
+
+                <p>
+                    Helped students strengthen their understanding
+                    of academic concepts and develop confidence
+                    in their problem-solving abilities.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">[06]</div>
+
+                <h3>Summer Camp Counselor</h3>
+
+                <div class="role">
+                    Youth Leadership
+                </div>
+
+                <div class="location">Summer 2025</div>
+
+                <p>
+                    Supported youth programming and developed
+                    leadership, communication, and teamwork
+                    skills through hands-on activities.
                 </p>
             </article>
 
@@ -570,46 +1072,55 @@ footer {
     <!-- TECHNICAL SKILLS -->
 
     <section id="skills">
-        <div class="section-number">03 / CAPABILITIES</div>
-        <h2>Technical Skills</h2>
+        <div class="section-label">
+            04 / TECHNICAL SKILLS
+        </div>
 
-        <div class="grid">
+        <h2>My engineering toolkit<span class="accent">.</span></h2>
 
-            <article class="card">
+        <div class="grid-three">
+
+            <article class="card skill-card">
+                <div class="card-icon">01 //</div>
+
                 <h3>CAD &amp; Design</h3>
 
-                <div class="tags">
-                    <span class="tag">SolidWorks</span>
-                    <span class="tag">Fusion 360</span>
-                    <span class="tag">Autodesk Inventor</span>
-                    <span class="tag">Engineering Drawings</span>
-                    <span class="tag">GD&amp;T</span>
-                    <span class="tag">DFM</span>
-                </div>
+                <ul class="skill-list">
+                    <li>SolidWorks</li>
+                    <li>Fusion 360</li>
+                    <li>Autodesk Inventor</li>
+                    <li>Engineering Drawings</li>
+                    <li>GD&amp;T</li>
+                    <li>Design for Manufacturing</li>
+                </ul>
             </article>
 
-            <article class="card">
+            <article class="card skill-card">
+                <div class="card-icon">02 //</div>
+
                 <h3>Manufacturing</h3>
 
-                <div class="tags">
-                    <span class="tag">Mechanical Assembly</span>
-                    <span class="tag">Injection Molding</span>
-                    <span class="tag">Prototyping</span>
-                    <span class="tag">CNC Manufacturing</span>
-                    <span class="tag">3D Printing</span>
-                    <span class="tag">Hand &amp; Power Tools</span>
-                </div>
+                <ul class="skill-list">
+                    <li>Mechanical Assembly</li>
+                    <li>Injection Molding</li>
+                    <li>Prototyping</li>
+                    <li>CNC Manufacturing</li>
+                    <li>3D Printing</li>
+                    <li>Hand &amp; Power Tools</li>
+                </ul>
             </article>
 
-            <article class="card">
+            <article class="card skill-card">
+                <div class="card-icon">03 //</div>
+
                 <h3>Programming &amp; Analysis</h3>
 
-                <div class="tags">
-                    <span class="tag">MATLAB</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">Microsoft Excel</span>
-                    <span class="tag">Ansys</span>
-                </div>
+                <ul class="skill-list">
+                    <li>MATLAB</li>
+                    <li>Python</li>
+                    <li>Microsoft Excel</li>
+                    <li>Ansys</li>
+                </ul>
             </article>
 
         </div>
@@ -618,31 +1129,33 @@ footer {
     <!-- ENGINEERING PROJECTS -->
 
     <section id="projects">
-        <div class="section-number">04 / SELECTED WORK</div>
-        <h2>Engineering Projects</h2>
+        <div class="section-label">
+            05 / SELECTED PROJECTS
+        </div>
+
+        <h2>Things I've built<span class="accent">.</span></h2>
 
         <div class="project-grid">
 
-            <article class="card">
+            <article class="card project-card">
 
-                <!-- Optional project image -->
-                <!--
+                <div class="project-number">
+                    PROJECT_01 // 2026
+                </div>
+
+                <!-- Optional image:
                 <img src="robot.jpg"
-                     alt="Line-drawing robot CAD model"
-                     class="project-image">
+                     class="project-image"
+                     alt="Line-drawing robot CAD assembly">
                 -->
 
                 <h3>Line-Drawing Robot</h3>
 
-                <div class="subtitle">
-                    Mechanical Engineering Design | 2026
-                </div>
-
                 <p>
-                    Collaboratively designed and developed a
-                    line-drawing robot, applying mechanical
-                    design principles, CAD modelling,
-                    assembly and iterative prototyping.
+                    Collaboratively designed and developed
+                    a line-drawing robot using mechanical design
+                    principles, CAD modelling, mechanical
+                    assembly, and iterative prototyping.
                 </p>
 
                 <div class="tags">
@@ -652,26 +1165,27 @@ footer {
                 </div>
             </article>
 
-            <article class="card">
+            <article class="card project-card">
 
-                <!--
+                <div class="project-number">
+                    PROJECT_02 // 2026
+                </div>
+
+                <!-- Optional image:
                 <img src="bottle-opener.jpg"
-                     alt="Optimized bottle opener"
-                     class="project-image">
+                     class="project-image"
+                     alt="Bottle opener CAD model">
                 -->
 
                 <h3>Optimized Bottle Opener</h3>
 
-                <div class="subtitle">
-                    Design Elements | 2026
-                </div>
-
                 <p>
-                    Designed and optimized a lightweight bottle
-                    opener through iterative CAD modelling,
-                    3D printing and physical testing.
-                    Reduced prototype mass from 22 g to 17.47 g,
-                    achieving approximately 21% weight reduction.
+                    Designed and optimized a lightweight
+                    bottle opener through CAD modelling,
+                    3D printing, and physical testing.
+                    Reduced prototype mass from 22 g to
+                    17.47 g, achieving approximately
+                    <strong>21% weight reduction</strong>.
                 </p>
 
                 <div class="tags">
@@ -681,19 +1195,20 @@ footer {
                 </div>
             </article>
 
-            <article class="card">
-                <h3>Accessible Paintbrush Cleaner</h3>
+            <article class="card project-card">
 
-                <div class="subtitle">
-                    Engineering Design &amp; Innovation
+                <div class="project-number">
+                    PROJECT_03
                 </div>
 
+                <h3>Accessible Paintbrush Cleaner</h3>
+
                 <p>
-                    Developed a client-centred paintbrush cleaning
-                    device designed to improve accessibility
-                    for an individual with limited mobility.
-                    Applied user-centred design, prototyping
-                    and collaborative problem-solving.
+                    Developed a client-centred paintbrush
+                    cleaning device designed to improve
+                    accessibility for an individual with
+                    limited mobility, applying user-centred
+                    design and iterative prototyping.
                 </p>
 
                 <div class="tags">
@@ -703,18 +1218,19 @@ footer {
                 </div>
             </article>
 
-            <article class="card">
-                <h3>Mechanical Gripper System</h3>
+            <article class="card project-card">
 
-                <div class="subtitle">
-                    Engineering Design &amp; Innovation | 2025
+                <div class="project-number">
+                    PROJECT_04 // 2025
                 </div>
 
+                <h3>Mechanical Gripper System</h3>
+
                 <p>
-                    Collaborated on the design of a mechanical
-                    gripping system, incorporating gear-driven
-                    mechanisms, bearings and mechanical assemblies
-                    into a functional design.
+                    Collaborated on the development of a
+                    mechanical gripping system incorporating
+                    gear-driven mechanisms, bearings,
+                    and mechanical assemblies.
                 </p>
 
                 <div class="tags">
@@ -727,43 +1243,209 @@ footer {
         </div>
     </section>
 
+    <!-- PERSONAL INTERESTS -->
+
+    <section id="interests">
+        <div class="section-label">
+            06 / OUTSIDE ENGINEERING
+        </div>
+
+        <h2>More than an engineer<span class="accent">.</span></h2>
+
+        <div class="grid-three">
+
+            <article class="card">
+                <div class="card-icon">01 //</div>
+                <h3>Kathak</h3>
+                <div class="role">Visharad Qualification</div>
+                <p>
+                    Classical Indian dance has been a major
+                    part of my life, combining creativity,
+                    discipline, and artistic expression.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">02 //</div>
+                <h3>Rock Climbing</h3>
+                <div class="role">Problem-Solving in Motion</div>
+                <p>
+                    I enjoy the physical and mental challenge
+                    of finding new ways to approach
+                    difficult climbing routes.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">03 //</div>
+                <h3>Fitness</h3>
+                <div class="role">Continuous Improvement</div>
+                <p>
+                    Staying active, challenging myself,
+                    and building consistency outside
+                    of my academic and professional life.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
     <!-- CONTACT -->
 
     <section id="contact" class="contact">
-        <div class="section-number">05 / CONTACT</div>
-        <h2>Let's Connect.</h2>
+
+        <div class="section-label">
+            07 / GET IN TOUCH
+        </div>
+
+        <h2>Let's connect<span class="accent">.</span></h2>
 
         <p>
-            I'm always interested in connecting with engineering
-            professionals, learning about new technologies,
-            and exploring opportunities in mechanical design
-            and manufacturing.
+            I'm always open to new opportunities,
+            meaningful conversations, and connections
+            within the engineering community.
+            Feel free to reach out!
         </p>
 
         <div class="buttons">
-            <a href="mailto:YOUR_EMAIL" class="button">
-                Email Me
+
+            <a id="emailLink"
+               class="button"
+               href="#contact">
+                Email Me &#8599;
             </a>
 
-            <a href="YOUR_LINKEDIN_URL"
-               class="button secondary"
-               target="_blank" rel="noopener">
-                LinkedIn
+            <a id="linkedinLink"
+               class="button outline"
+               href="#contact"
+               target="_blank"
+               rel="noopener">
+                LinkedIn &#8599;
             </a>
 
             <a href="resume.pdf"
-               class="button secondary"
-               target="_blank" rel="noopener">
-                Resume
+               class="button outline resume-link"
+               target="_blank"
+               rel="noopener">
+                Resume &#8599;
             </a>
+
         </div>
     </section>
 
 </main>
 
 <footer>
-    &copy; 2026 Arya Potnis | Mechanical Engineering
+    Designed &amp; Built by Arya Potnis
+    <br>
+    &copy; <span id="year">2026</span>
 </footer>
+
+<script>
+
+/* =====================================
+   EDIT YOUR PERSONAL INFORMATION HERE
+   ===================================== */
+
+const EMAIL = "YOUR_EMAIL";
+const LINKEDIN = "YOUR_LINKEDIN_URL";
+
+/* =====================================
+   CONTACT LINKS
+   ===================================== */
+
+const emailLink = document.getElementById("emailLink");
+const linkedinLink = document.getElementById("linkedinLink");
+
+if (EMAIL !== "YOUR_EMAIL") {
+    emailLink.href = "mailto:" + EMAIL;
+} else {
+    emailLink.hidden = true;
+    emailLink.style.display = "none";
+}
+
+if (LINKEDIN.startsWith("https://")) {
+    linkedinLink.href = LINKEDIN;
+} else {
+    linkedinLink.hidden = true;
+    linkedinLink.style.display = "none";
+}
+
+/* RESUME FILENAME SUPPORT */
+
+async function findResume() {
+    const filenames = [
+        "resume.pdf",
+        "Arya_Potnis_Resume.docx.pdf"
+    ];
+
+    for (const filename of filenames) {
+        try {
+            const response = await fetch(filename, {
+                method: "HEAD"
+            });
+
+            if (response.ok) {
+                document.querySelectorAll(".resume-link")
+                    .forEach(link => {
+                        link.href = filename;
+                    });
+
+                return;
+            }
+        } catch (error) {
+            console.log("Checking resume filename");
+        }
+    }
+}
+
+findResume();
+
+/* MOBILE NAVIGATION */
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", isOpen);
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+    });
+});
+
+/* SCROLL ANIMATIONS */
+
+if ("IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.08
+    });
+
+    document.querySelectorAll("section, .card").forEach(element => {
+        element.classList.add("reveal");
+        observer.observe(element);
+    });
+}
+
+/* AUTOMATIC COPYRIGHT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
