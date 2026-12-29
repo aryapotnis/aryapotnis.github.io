@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Arya Potnis — Mechanical Engineering student at McMaster University. Engineering experience, leadership and projects.">
+
 <title>Arya Potnis | Mechanical Engineering</title>
 
 <style>
@@ -174,6 +175,7 @@ h1 {
 .status-dot {
     width: 8px;
     height: 8px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: var(--green);
     box-shadow: 0 0 12px var(--green);
@@ -405,6 +407,7 @@ p {
     font-family: Consolas, monospace;
     font-size: 12px;
     color: var(--muted);
+    white-space: nowrap;
 }
 
 .role {
@@ -471,6 +474,26 @@ p {
     margin-bottom: 18px;
 }
 
+.leadership-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.leadership-card h3 {
+    min-height: 60px;
+}
+
+.leadership-card .role {
+    min-height: 48px;
+    margin-bottom: 10px;
+}
+
+.leadership-card .location {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
 .skill-card h3 {
     margin-bottom: 20px;
 }
@@ -512,8 +535,17 @@ p {
     margin-bottom: 20px;
 }
 
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
 .project-card h3 {
     margin-bottom: 14px;
+}
+
+.project-card p {
+    flex-grow: 1;
 }
 
 .project-image {
@@ -540,6 +572,18 @@ p {
 
 .contact .buttons {
     justify-content: center;
+}
+
+.contact-email {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 14px;
+    margin-top: 22px;
+    overflow-wrap: anywhere;
+}
+
+.contact-email:hover {
+    text-decoration: underline;
 }
 
 footer {
@@ -603,6 +647,11 @@ footer {
         grid-template-columns: 1fr;
     }
 
+    .leadership-card h3,
+    .leadership-card .role {
+        min-height: 0;
+    }
+
     .menu-button {
         display: block;
     }
@@ -652,6 +701,26 @@ footer {
         left: -27px;
     }
 }
+
+@media (max-width: 420px) {
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    h1 {
+        font-size: 48px;
+        letter-spacing: -2px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .stat-number {
+        font-size: 26px;
+    }
+}
 </style>
 </head>
 
@@ -661,12 +730,14 @@ footer {
 
 <header>
     <nav class="container">
+
         <a href="#home" class="logo">AP.</a>
 
         <button class="menu-button"
                 id="menuButton"
                 aria-label="Toggle navigation"
-                aria-expanded="false">
+                aria-expanded="false"
+                aria-controls="navLinks">
             Menu
         </button>
 
@@ -678,15 +749,18 @@ footer {
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
         </div>
+
     </nav>
 </header>
 
 <!-- HOME -->
 
 <div class="hero-wrapper" id="home">
+
     <div class="container hero">
 
         <div>
+
             <div class="eyebrow">
                 HELLO, I'M
             </div>
@@ -709,32 +783,41 @@ footer {
             </div>
 
             <div class="buttons">
+
                 <a href="#experience" class="button">
                     Explore my work
                 </a>
 
                 <a href="resume.pdf"
                    class="button outline resume-link"
-                   target="_blank" rel="noopener">
+                   target="_blank"
+                   rel="noopener">
                     View Resume &#8599;
                 </a>
+
             </div>
+
         </div>
 
         <div>
+
             <div class="photo-frame">
+
                 <img src="headshot.jpg"
                      alt="Arya Potnis"
                      class="headshot"
                      onerror="this.onerror=null;this.src='Profile%20Pic.jpg';">
+
             </div>
 
             <div class="photo-caption">
                 McMASTER UNIVERSITY // CLASS OF 2029
             </div>
+
         </div>
 
     </div>
+
 </div>
 
 <main class="container">
@@ -742,6 +825,7 @@ footer {
     <!-- STATISTICS -->
 
     <div class="stats">
+
         <div class="stat">
             <div class="stat-number">03</div>
             <div class="stat-label">
@@ -762,16 +846,25 @@ footer {
                 Students Represented
             </div>
         </div>
+
     </div>
 
     <!-- ABOUT ME -->
 
     <section id="about">
-        <div class="section-label">01 / ABOUT ME</div>
-        <h2>A little about me<span class="accent">.</span></h2>
+
+        <div class="section-label">
+            01 / ABOUT ME
+        </div>
+
+        <h2>
+            A little about me<span class="accent">.</span>
+        </h2>
 
         <div class="about-grid">
+
             <div class="about-text">
+
                 <p>
                     Hi! I'm Arya, a second-year Mechanical Engineering
                     student at McMaster University. I've always enjoyed
@@ -789,7 +882,7 @@ footer {
 
                 <p>
                     Outside of engineering, I enjoy rock climbing,
-                    working out, and dancing. Having completed my
+                    creating art, and dancing. Having completed my
                     Visharad in Kathak, dance has been a significant
                     part of my life and has taught me discipline,
                     creativity, and perseverance.
@@ -800,10 +893,14 @@ footer {
                     myself, learn something new, and collaborate
                     with people who are passionate about what they do.
                 </p>
+
             </div>
 
             <div class="education-card">
-                <div class="small-label">EDUCATION</div>
+
+                <div class="small-label">
+                    EDUCATION
+                </div>
 
                 <h3>McMaster University</h3>
 
@@ -812,27 +909,38 @@ footer {
                 <p>Hamilton, Ontario, Canada</p>
 
                 <div class="tags">
-                    <span class="tag">Expected May 2029</span>
+                    <span class="tag">
+                        Expected May 2029
+                    </span>
                 </div>
+
             </div>
+
         </div>
+
     </section>
 
     <!-- PROFESSIONAL EXPERIENCE -->
 
     <section id="experience">
+
         <div class="section-label">
             02 / PROFESSIONAL EXPERIENCE
         </div>
 
-        <h2>Where I've worked<span class="accent">.</span></h2>
+        <h2>
+            Where I've worked<span class="accent">.</span>
+        </h2>
 
         <div class="timeline">
 
+            <!-- OLYMPIC TOOL & DIE -->
+
             <article class="timeline-item card">
+
                 <div class="card-heading">
                     <h3>Olympic Tool &amp; Die Inc.</h3>
-                    <span class="date">MAY – AUG 2026</span>
+                    <span class="date">SUMMER 2026</span>
                 </div>
 
                 <div class="role">
@@ -844,6 +952,7 @@ footer {
                 </div>
 
                 <ul>
+
                     <li>
                         Designed and modified
                         <strong>15+ mechanical parts</strong>
@@ -862,6 +971,7 @@ footer {
                         Collaborated with technicians to assess
                         manufacturability and support production.
                     </li>
+
                 </ul>
 
                 <div class="tags">
@@ -870,9 +980,13 @@ footer {
                     <span class="tag">DFM</span>
                     <span class="tag">Engineering Drawings</span>
                 </div>
+
             </article>
 
+            <!-- TECHLEM STRETCHERS -->
+
             <article class="timeline-item card">
+
                 <div class="card-heading">
                     <h3>Techlem Stretchers</h3>
                     <span class="date">SUMMER 2026</span>
@@ -887,6 +1001,7 @@ footer {
                 </div>
 
                 <ul>
+
                     <li>
                         Designed and modified
                         <strong>10+ mechanical components</strong>
@@ -902,6 +1017,7 @@ footer {
                         Developed hands-on experience in
                         mechanical assembly and manufacturing.
                     </li>
+
                 </ul>
 
                 <div class="tags">
@@ -909,9 +1025,13 @@ footer {
                     <span class="tag">Assembly</span>
                     <span class="tag">Troubleshooting</span>
                 </div>
+
             </article>
 
+            <!-- ECOSYSTEM INNOVATIONS -->
+
             <article class="timeline-item card">
+
                 <div class="card-heading">
                     <h3>Ecosystem Innovations</h3>
                     <span class="date">SUMMER 2025</span>
@@ -926,6 +1046,7 @@ footer {
                 </div>
 
                 <ul>
+
                     <li>
                         Supported injection molding processes
                         for <strong>5+ biodegradable products</strong>.
@@ -936,6 +1057,7 @@ footer {
                         sustainable biocomposite materials
                         and manufacturing processes.
                     </li>
+
                 </ul>
 
                 <div class="tags">
@@ -943,23 +1065,31 @@ footer {
                     <span class="tag">Biocomposites</span>
                     <span class="tag">Manufacturing</span>
                 </div>
+
             </article>
 
         </div>
+
     </section>
 
     <!-- TEAMS AND LEADERSHIP -->
 
     <section id="leadership">
+
         <div class="section-label">
             03 / TEAMS &amp; LEADERSHIP
         </div>
 
-        <h2>Beyond the classroom<span class="accent">.</span></h2>
+        <h2>
+            Beyond the classroom<span class="accent">.</span>
+        </h2>
 
         <div class="grid-three">
 
-            <article class="card">
+            <!-- FORMULA ELECTRIC -->
+
+            <article class="card leadership-card">
+
                 <div class="card-icon">[01]</div>
 
                 <h3>MAC Formula Electric</h3>
@@ -968,25 +1098,35 @@ footer {
                     Human Factors Engineering Team Member
                 </div>
 
-                <div class="location">2026 – Present</div>
+                <div class="location">
+                    2026 – PRESENT
+                </div>
 
                 <p>
                     Contributing to a student-led electric
                     Formula racing team through human factors
                     engineering and collaborative vehicle development.
                 </p>
+
             </article>
 
-            <article class="card">
+            <!-- MSME -->
+
+            <article class="card leadership-card">
+
                 <div class="card-icon">[02]</div>
 
-                <h3>McMaster Society of Mechanical Engineering</h3>
+                <h3>
+                    McMaster Society of Mechanical Engineering
+                </h3>
 
                 <div class="role">
                     Second-Year Representative
                 </div>
 
-                <div class="location">2026 – Present</div>
+                <div class="location">
+                    2026 – PRESENT
+                </div>
 
                 <p>
                     Representing approximately 200 second-year
@@ -994,9 +1134,13 @@ footer {
                     communication and engagement within the
                     engineering community.
                 </p>
+
             </article>
 
-            <article class="card">
+            <!-- WOMEN IN ENGINEERING -->
+
+            <article class="card leadership-card">
+
                 <div class="card-icon">[03]</div>
 
                 <h3>Women in Engineering</h3>
@@ -1005,32 +1149,46 @@ footer {
                     Mentorship &amp; Community Involvement
                 </div>
 
+                <div class="location">
+                    2026 – PRESENT
+                </div>
+
                 <p>
                     Supporting students through mentorship
                     and contributing to an inclusive,
                     collaborative engineering community.
                 </p>
+
             </article>
 
-            <article class="card">
+            <!-- DANCE INSTRUCTOR -->
+
+            <article class="card leadership-card">
+
                 <div class="card-icon">[04]</div>
 
-                <h3>Assistant Dance Instructor</h3>
+                <h3>Dance Instructor</h3>
 
                 <div class="role">
                     Classical Dance &amp; Teaching
                 </div>
 
-                <div class="location">2021 – 2025</div>
+                <div class="location">
+                    2021 – 2025
+                </div>
 
                 <p>
-                    Supported dance instruction and student
-                    development while sharing my passion for
-                    classical Indian dance.
+                    Led classical dance classes, taught choreography
+                    and technique, and helped students develop
+                    confidence, discipline, and artistic expression.
                 </p>
+
             </article>
 
-            <article class="card">
+            <!-- PEER TUTOR -->
+
+            <article class="card leadership-card">
+
                 <div class="card-icon">[05]</div>
 
                 <h3>Peer Tutor</h3>
@@ -1039,16 +1197,22 @@ footer {
                     Academic Mentorship
                 </div>
 
-                <div class="location">2023 – 2025</div>
+                <div class="location">
+                    2023 – PRESENT
+                </div>
 
                 <p>
-                    Helped students strengthen their understanding
+                    Help students strengthen their understanding
                     of academic concepts and develop confidence
                     in their problem-solving abilities.
                 </p>
+
             </article>
 
-            <article class="card">
+            <!-- SUMMER CAMP COUNSELOR -->
+
+            <article class="card leadership-card">
+
                 <div class="card-icon">[06]</div>
 
                 <h3>Summer Camp Counselor</h3>
@@ -1057,30 +1221,38 @@ footer {
                     Youth Leadership
                 </div>
 
-                <div class="location">Summer 2025</div>
+                <div class="location">
+                    SUMMER 2025
+                </div>
 
                 <p>
-                    Supported youth programming and developed
-                    leadership, communication, and teamwork
-                    skills through hands-on activities.
+                    Led youth activities and supported a positive,
+                    engaging environment while developing leadership,
+                    communication, and teamwork skills.
                 </p>
+
             </article>
 
         </div>
+
     </section>
 
     <!-- TECHNICAL SKILLS -->
 
     <section id="skills">
+
         <div class="section-label">
             04 / TECHNICAL SKILLS
         </div>
 
-        <h2>My engineering toolkit<span class="accent">.</span></h2>
+        <h2>
+            My engineering toolkit<span class="accent">.</span>
+        </h2>
 
         <div class="grid-three">
 
             <article class="card skill-card">
+
                 <div class="card-icon">01 //</div>
 
                 <h3>CAD &amp; Design</h3>
@@ -1093,9 +1265,11 @@ footer {
                     <li>GD&amp;T</li>
                     <li>Design for Manufacturing</li>
                 </ul>
+
             </article>
 
             <article class="card skill-card">
+
                 <div class="card-icon">02 //</div>
 
                 <h3>Manufacturing</h3>
@@ -1108,9 +1282,11 @@ footer {
                     <li>3D Printing</li>
                     <li>Hand &amp; Power Tools</li>
                 </ul>
+
             </article>
 
             <article class="card skill-card">
+
                 <div class="card-icon">03 //</div>
 
                 <h3>Programming &amp; Analysis</h3>
@@ -1120,22 +1296,30 @@ footer {
                     <li>Python</li>
                     <li>Microsoft Excel</li>
                     <li>Ansys</li>
+                    <li>Arduino</li>
                 </ul>
+
             </article>
 
         </div>
+
     </section>
 
     <!-- ENGINEERING PROJECTS -->
 
     <section id="projects">
+
         <div class="section-label">
             05 / SELECTED PROJECTS
         </div>
 
-        <h2>Things I've built<span class="accent">.</span></h2>
+        <h2>
+            Things I've built<span class="accent">.</span>
+        </h2>
 
         <div class="project-grid">
+
+            <!-- PROJECT 01 -->
 
             <article class="card project-card">
 
@@ -1143,27 +1327,33 @@ footer {
                     PROJECT_01 // 2026
                 </div>
 
-                <!-- Optional image:
+                <!--
                 <img src="robot.jpg"
                      class="project-image"
-                     alt="Line-drawing robot CAD assembly">
+                     alt="Arduino line-drawing robot">
                 -->
 
-                <h3>Line-Drawing Robot</h3>
+                <h3>Arduino Line-Drawing Robot</h3>
 
                 <p>
                     Collaboratively designed and developed
-                    a line-drawing robot using mechanical design
-                    principles, CAD modelling, mechanical
-                    assembly, and iterative prototyping.
+                    an Arduino-based line-drawing robot,
+                    integrating mechanical design, CAD modelling,
+                    electronic control, and iterative prototyping
+                    into a functional robotic system.
                 </p>
 
                 <div class="tags">
+                    <span class="tag">Arduino</span>
+                    <span class="tag">Robotics</span>
                     <span class="tag">CAD</span>
                     <span class="tag">Mechanical Design</span>
                     <span class="tag">Prototyping</span>
                 </div>
+
             </article>
+
+            <!-- PROJECT 02 -->
 
             <article class="card project-card">
 
@@ -1171,10 +1361,10 @@ footer {
                     PROJECT_02 // 2026
                 </div>
 
-                <!-- Optional image:
+                <!--
                 <img src="bottle-opener.jpg"
                      class="project-image"
-                     alt="Bottle opener CAD model">
+                     alt="Optimized bottle opener CAD model">
                 -->
 
                 <h3>Optimized Bottle Opener</h3>
@@ -1193,12 +1383,15 @@ footer {
                     <span class="tag">3D Printing</span>
                     <span class="tag">Product Testing</span>
                 </div>
+
             </article>
+
+            <!-- PROJECT 03 -->
 
             <article class="card project-card">
 
                 <div class="project-number">
-                    PROJECT_03
+                    PROJECT_03 // 2025
                 </div>
 
                 <h3>Accessible Paintbrush Cleaner</h3>
@@ -1216,7 +1409,10 @@ footer {
                     <span class="tag">Human Factors</span>
                     <span class="tag">Prototyping</span>
                 </div>
+
             </article>
+
+            <!-- PROJECT 04 -->
 
             <article class="card project-card">
 
@@ -1238,56 +1434,91 @@ footer {
                     <span class="tag">CAD</span>
                     <span class="tag">Mechanical Assembly</span>
                 </div>
+
             </article>
 
         </div>
+
     </section>
 
     <!-- PERSONAL INTERESTS -->
 
     <section id="interests">
+
         <div class="section-label">
             06 / OUTSIDE ENGINEERING
         </div>
 
-        <h2>More than an engineer<span class="accent">.</span></h2>
+        <h2>
+            More than an engineer<span class="accent">.</span>
+        </h2>
 
         <div class="grid-three">
 
-            <article class="card">
-                <div class="card-icon">01 //</div>
-                <h3>Kathak</h3>
-                <div class="role">Visharad Qualification</div>
-                <p>
-                    Classical Indian dance has been a major
-                    part of my life, combining creativity,
-                    discipline, and artistic expression.
-                </p>
-            </article>
+            <!-- KATHAK -->
 
             <article class="card">
+
+                <div class="card-icon">01 //</div>
+
+                <h3>Kathak</h3>
+
+                <div class="role">
+                    Visharad Qualification
+                </div>
+
+                <p>
+                    Classical Indian dance has been a significant
+                    part of my life, combining creativity,
+                    discipline, storytelling, and artistic expression.
+                </p>
+
+            </article>
+
+            <!-- ROCK CLIMBING -->
+
+            <article class="card">
+
                 <div class="card-icon">02 //</div>
+
                 <h3>Rock Climbing</h3>
-                <div class="role">Problem-Solving in Motion</div>
+
+                <div class="role">
+                    Problem-Solving in Motion
+                </div>
+
                 <p>
                     I enjoy the physical and mental challenge
-                    of finding new ways to approach
-                    difficult climbing routes.
+                    of rock climbing, finding creative ways
+                    to approach difficult routes and pushing
+                    myself beyond my comfort zone.
                 </p>
+
             </article>
 
+            <!-- ART -->
+
             <article class="card">
+
                 <div class="card-icon">03 //</div>
-                <h3>Fitness</h3>
-                <div class="role">Continuous Improvement</div>
+
+                <h3>Art</h3>
+
+                <div class="role">
+                    Creative Expression
+                </div>
+
                 <p>
-                    Staying active, challenging myself,
-                    and building consistency outside
-                    of my academic and professional life.
+                    Art is an outlet for my creativity and
+                    imagination, allowing me to explore different
+                    perspectives and express ideas beyond
+                    the technical world of engineering.
                 </p>
+
             </article>
 
         </div>
+
     </section>
 
     <!-- CONTACT -->
@@ -1298,7 +1529,9 @@ footer {
             07 / GET IN TOUCH
         </div>
 
-        <h2>Let's connect<span class="accent">.</span></h2>
+        <h2>
+            Let's connect<span class="accent">.</span>
+        </h2>
 
         <p>
             I'm always open to new opportunities,
@@ -1309,15 +1542,13 @@ footer {
 
         <div class="buttons">
 
-            <a id="emailLink"
-               class="button"
-               href="#contact">
+            <a href="mailto:aryapotnis7@gmail.com"
+               class="button">
                 Email Me &#8599;
             </a>
 
-            <a id="linkedinLink"
+            <a href="https://www.linkedin.com/in/arya-potnis"
                class="button outline"
-               href="#contact"
                target="_blank"
                rel="noopener">
                 LinkedIn &#8599;
@@ -1331,72 +1562,66 @@ footer {
             </a>
 
         </div>
+
+        <a href="mailto:aryapotnis7@gmail.com"
+           class="contact-email">
+            aryapotnis7@gmail.com
+        </a>
+
     </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
     Designed &amp; Built by Arya Potnis
+
     <br>
+
     &copy; <span id="year">2026</span>
+
 </footer>
 
 <script>
 
-/* =====================================
-   EDIT YOUR PERSONAL INFORMATION HERE
-   ===================================== */
-
-const EMAIL = "YOUR_EMAIL";
-const LINKEDIN = "YOUR_LINKEDIN_URL";
-
-/* =====================================
-   CONTACT LINKS
-   ===================================== */
-
-const emailLink = document.getElementById("emailLink");
-const linkedinLink = document.getElementById("linkedinLink");
-
-if (EMAIL !== "YOUR_EMAIL") {
-    emailLink.href = "mailto:" + EMAIL;
-} else {
-    emailLink.hidden = true;
-    emailLink.style.display = "none";
-}
-
-if (LINKEDIN.startsWith("https://")) {
-    linkedinLink.href = LINKEDIN;
-} else {
-    linkedinLink.hidden = true;
-    linkedinLink.style.display = "none";
-}
-
 /* RESUME FILENAME SUPPORT */
 
 async function findResume() {
+
     const filenames = [
         "resume.pdf",
         "Arya_Potnis_Resume.docx.pdf"
     ];
 
     for (const filename of filenames) {
+
         try {
+
             const response = await fetch(filename, {
                 method: "HEAD"
             });
 
             if (response.ok) {
+
                 document.querySelectorAll(".resume-link")
                     .forEach(link => {
                         link.href = filename;
                     });
 
                 return;
+
             }
+
         } catch (error) {
+
             console.log("Checking resume filename");
+
         }
+
     }
+
 }
 
 findResume();
@@ -1407,15 +1632,23 @@ const menuButton = document.getElementById("menuButton");
 const navLinks = document.getElementById("navLinks");
 
 menuButton.addEventListener("click", () => {
+
     const isOpen = navLinks.classList.toggle("open");
+
     menuButton.setAttribute("aria-expanded", isOpen);
+
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
+
     link.addEventListener("click", () => {
+
         navLinks.classList.remove("open");
+
         menuButton.setAttribute("aria-expanded", "false");
+
     });
+
 });
 
 /* SCROLL ANIMATIONS */
@@ -1424,20 +1657,31 @@ if ("IntersectionObserver" in window &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
     const observer = new IntersectionObserver(entries => {
+
         entries.forEach(entry => {
+
             if (entry.isIntersecting) {
+
                 entry.target.classList.add("visible");
+
                 observer.unobserve(entry.target);
+
             }
+
         });
+
     }, {
         threshold: 0.08
     });
 
     document.querySelectorAll("section, .card").forEach(element => {
+
         element.classList.add("reveal");
+
         observer.observe(element);
+
     });
+
 }
 
 /* AUTOMATIC COPYRIGHT YEAR */
